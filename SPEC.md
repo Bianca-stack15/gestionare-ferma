@@ -1,6 +1,6 @@
 # Gestionarea fermei de animale a tatălui meu
 ## Problema
-Tatăl meu crește mai multe animale în ferma sa, dar nu are evidența producției zilnice, a vaccinurilor/tratamentelor și a profilului de vânzări fie scrise pe hârtie, fie în memorie, ceea ce face dificilă urmărirea cheltuielilor și tratamentelor viitoare.
+Tatăl meu crește mai multe animale în ferma sa, dar are evidența producției zilnice, a vaccinurilor/tratamentelor și a profilului de vânzări fie scrise pe hârtie, fie în memorie, ceea ce face dificilă urmărirea cheltuielilor și tratamentelor viitoare.
 ## Utilizatori
 Eu și tatal meu.
 ## Functionalități
