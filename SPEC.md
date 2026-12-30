@@ -5,7 +5,7 @@ Tatăl meu crește mai multe animale în ferma sa, dar are evidența producției
 Eu și tatal meu.
 ## Functionalități
 - [obligatoriu] evidența animalelor și a sănătății lor: listă pe specii (găini, porci, vaci, viței, iepuri, căprițe) cu greutatea lunară (pentru porci/viței), ultimul vaccin/tratament efectuat și alertă vizuală pentru tratamentele programate în următoarele 14 zile.
-- [obligatoriu] producția zilnică și procesarea: contorizarea ouălor colectate zilnic (găini) și a litrilor de lapte (vaci, căprițe), plus ce s-a produs din lapte (ex. cantitatea de brânză obținută).
+- [obligatoriu] adaugarea rapidă din interfață: butoane simple pentru adăugarea producției zilnice de ouă și lapte. 
 - [obligatoriu] situația financiară(profit): calculul automat al veniturilor din vânzări (ouă, lapte, brânză, animale) minus cheltuielile (hrană, tratamente), afișat pe categorii și per total.
 - [poate] grafic comparativ: vizualizarea grafică a producției de ouă/lapte pe ultimele zile sau a cheltuielilor vs. venituri.
 ## Date
