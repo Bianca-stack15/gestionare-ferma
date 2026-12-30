@@ -1,0 +1,19 @@
+categorie,specie,nume,valoare,unitate,ultimul_vaccin
+pasăre,găini,lot găini ouătoare,25,buc,2026-11-01(Birovac H-120)
+producție,găini,ouă colectate,18,ouă,-
+animal,porci,Ghiță,125,kg,2026-04-05
+animal,porci,Rică,98,kg,2026-04-05
+animal,porci,Șorici,100,kg,2026-04-05
+animal,porci,Marcel,120,kg,2026-04-05
+animal,vaci,Duța,520,kg,2026-12-20
+animal,vaci,Steluța,550,kg,2026-12-20
+producție,vaci lapte muls,16,litri,-
+procesare,vaci,brânza caș,3,kg,-
+animal,viței,Bambi,145,kg,2026-12-20
+animal,iepuri,Uriașul de Transilvania,3,buc,2026-03-01
+animal,căprițe,Alba,48,kg,2026-12-22
+animal,căprițe,Fata,50,kg,2026-12-22
+producție,căprițe,lapte capră,4,litri,-
+venit,găini,vânzare ouă,60,lei,-
+venit,vaci,vânzare brânză,120,lei,-
+cheltuială,toate,furaje și vitamine,85,lei,-
