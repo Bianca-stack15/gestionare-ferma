@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <time.sh>
+#include <time.h>
 
 void elimina_linie_noua(char *text) {
     size_t len = strlen(text);
@@ -32,12 +32,18 @@ int main(void) {
         printf("Eroare: Nu s-a putut deschide fisierul date/ferma.csv\n");
         return 1;
     }
-
+     FILE *json = fopen("date.json", "w");
+    if (json == NULL) {
+        printf("Eroare: Nu s-a putut crea fisierul date.json\n");
+        fclose(fisier);
+        return 1;
+    }
     char linie[256];
     int numar_linie=0;
     int gaini=50, porci=10, vaci=10;
+    double greutate_initiala_porci=310.0;
     int oua_zi=0;
-    dobule lapte_zi=0.0;
+    double lapte_zi=0.0;
     double spor_porc_zi=0.2;
     double pret_ou=2.0;
     double pret_lapte=1.5;
@@ -56,11 +62,14 @@ int main(void) {
         if (tip == NULL || element == NULL || valoare_text == NULL || unitate == NULL) {
         continue;
         }
-        double valoare = atof(valoare_text);
+        (void)unitate;
+        double val= atof(valoare_text);
          if (strcmp(tip, "efectiv") == 0) {
             if (strcmp(element, "gaini") == 0) gaini = (int)val;
             else if (strcmp(element, "vaci") == 0) vaci = (int)val;
             else if (strcmp(element, "porci") == 0) porci = (int)val;
+        } else if (strcmp(tip, "greutate_initiala") == 0 && strcmp(element, "porci") == 0) {
+            greutate_initiala_porci = val;
         } else if (strcmp(tip, "productie_zi") == 0) {
             if (strcmp(element, "oua") == 0) oua_zi = (int)val;
             else if (strcmp(element, "lapte") == 0) lapte_zi = val;
@@ -74,7 +83,7 @@ int main(void) {
 
     int oua_luna = oua_zi * zile_luna;
     double lapte_luna = lapte_zi * zile_luna;
-    double greutate_porci_luna = spor_porc_zi * porci * zile_luna;
+    double greutate_porci_luna = greutate_initiala_porci+(spor_porc_zi * porci * zile_luna);
     double incasari_oua = oua_luna * pret_ou;
     double incasari_lapte = lapte_luna * pret_lapte;
     double total_incasari = incasari_oua + incasari_lapte;
@@ -82,8 +91,8 @@ int main(void) {
     fprintf(json, "{\n");
     fprintf(json, "  \"efective\": { \"gaini\": %d, \"vaci\": %d, \"porci\": %d },\n", gaini, vaci, porci);
     fprintf(json, "  \"productie_zi\": { \"oua\": %d, \"lapte\": %.1f },\n", oua_zi, lapte_zi);
-    fprintf(json, "  \"parametri\": { \"spor_porc_zi\": %.2f, \"pret_ou\": %.2f, \"pret_lapte\": %.2f },\n",
-            spor_porc_zi, pret_ou, pret_lapte);
+    fprintf(json, "  \"parametri\": { \"greutate_initiala_porci\": %.1f, \"spor_porc_zi\": %.2f, \"pret_ou\": %.2f, \"pret_lapte\": %.2f },\n",
+            greutate_initiala_porci, spor_porc_zi, pret_ou, pret_lapte);
     fprintf(json, "  \"estimari_luna\": {\n");
     fprintf(json, "    \"zile\": %d,\n", zile_luna);
     fprintf(json, "    \"oua\": %d,\n", oua_luna);
