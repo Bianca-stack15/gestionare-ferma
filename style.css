@@ -102,3 +102,16 @@ h1 { margin: 0; font-size: 1.6rem; }
 .tab.activ { background: #2e6f40; color: #ffffff; }
 .ascuns { display: none; }
 .text-mic { color: #526156; margin-top: 0; }
+.salut {
+  margin: 0 0 2px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #2e6f40;
+}
+
+.nota-salvare {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #6b786e;
+  margin-top: 16px;
+}
