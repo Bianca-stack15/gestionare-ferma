@@ -1,0 +1,14 @@
+{
+  "efective": { "gaini": 50, "vaci": 10, "porci": 10 },
+  "productie_zi": { "oua": 23, "lapte": 140.0 },
+  "parametri": { "greutate_initiala_porci": 310.0, "spor_porc_zi": 0.20, "pret_ou": 2.00, "pret_lapte": 1.50 },
+  "estimari_luna": {
+    "zile": 31,
+    "oua": 713,
+    "lapte": 4340.0,
+    "greutate_porci": 372.0,
+    "incasari_oua": 1426.00,
+    "incasari_lapte": 6510.00,
+    "total_incasari": 7936.00
+  }
+}
