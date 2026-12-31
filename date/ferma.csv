@@ -2,6 +2,7 @@ tip,element,valoare,unitate
 efectiv,gaini,50,pasari
 efectiv,vaci,10,animale
 efectiv,porci,10,animale
+greutate_initiala,porci,310,kg
 productie_zi,lapte,81,litri
 productie_zi,oua,23,bucati
 spor_zilnic,porci,0.2,kg
