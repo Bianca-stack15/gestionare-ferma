@@ -1,0 +1,104 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f3f5f1;
+  color: #1b241d;
+  padding-bottom: 84px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 18px 8px;
+}
+
+h1 { margin: 0; font-size: 1.6rem; }
+.subtitlu { margin: 2px 0 0; font-size: 0.9rem; color: #526156; }
+
+.container { padding: 12px 16px; max-width: 680px; margin: 0 auto; }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.card, .card-setup {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 6px 20px rgba(27, 36, 29, 0.06);
+}
+
+.card-lat { margin-bottom: 12px; }
+
+.eticheta {
+  display: block;
+  font-size: 0.9rem;
+  color: #526156;
+  margin-bottom: 10px;
+}
+
+.valoare-mare { font-size: 1.85rem; display: block; }
+
+.input-mare {
+  width: 100%;
+  font-size: 1.85rem;
+  font-weight: 700;
+  border: none;
+  border-bottom: 2px solid #2e6f40;
+  background: transparent;
+  color: #1b241d;
+  padding: 4px 0;
+  outline: none;
+}
+
+.camp { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.camp input {
+  padding: 12px;
+  font-size: 1.05rem;
+  border-radius: 12px;
+  border: 1px solid #cfd8d1;
+}
+
+.btn-primar, .btn-secundar {
+  border: none;
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primar { width: 100%; background: #2e6f40; color: #fff; }
+.btn-secundar { background: #e3ebe4; color: #1b241d; }
+
+.nav-jos {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #ffffff;
+  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.08);
+  padding: 8px 12px;
+  gap: 8px;
+}
+
+.tab {
+  border: none;
+  background: transparent;
+  padding: 12px;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #526156;
+  cursor: pointer;
+}
+
+.tab.activ { background: #2e6f40; color: #ffffff; }
+.ascuns { display: none; }
+.text-mic { color: #526156; margin-top: 0; }
