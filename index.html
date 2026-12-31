@@ -9,6 +9,11 @@
 <body>
   <header class="topbar">
     <div>
+      <p id="salut-utilizator" class="salut"></p>
+      <h1 id="titlu-pagina">Ferma de la țară</h1>
+      <p id="info-luna" class="subtitlu"></p>
+    </div>
+    <div>
       <h1 id="titlu-pagina">Ferma mea</h1>
       <p id="info-luna" class="subtitlu"></p>
     </div>
@@ -21,6 +26,10 @@
       <h2>Configurare fermă</h2>
       <p class="text-mic">Modifică efectivele, greutatea inițială a porcilor și prețurile.</p>
 
+      <label class="camp">
+        <span>Numele tău complet</span>
+        <input id="setup-nume" type="text" placeholder="ex: Stoica Maria Bianca" />
+      </label>
       <label class="camp">
         <span>Număr găini</span>
         <input id="setup-gaini" type="number" min="0" inputmode="numeric" />
@@ -96,6 +105,7 @@
         </div>
       </div>
     </section>
+     <p class="nota-salvare">Datele se salvează automat pe dispozitiv.</p>
   </main>
 
   <nav class="nav-jos">
@@ -103,6 +113,6 @@
     <button id="tab-incasari" class="tab" type="button">Încasări</button>
   </nav>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
