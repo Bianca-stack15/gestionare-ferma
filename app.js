@@ -34,8 +34,11 @@ function zileInLunaCurenta() {
 
 function numeLunaCurenta() {
   const acum = new Date();
-  const luna = acum.toLocaleDateString("ro-RO", { month: "long", year: "numeric" });
-  return `${luna.charAt(0).toUpperCase()}${luna.slice(1)} (${zileInLunaCurenta()} zile)`;
+  const zi = acum.getDate();
+  const luna = acum.toLocaleDateString("ro-RO", { month: "long" });
+  const lunaCuMajuscula = `${luna.charAt(0).toUpperCase()}${luna.slice(1)}`;
+  const an = acum.getFullYear();
+  return `${zi} ${lunaCuMajuscula} ${an} (${zileInLunaCurenta()} zile)`;
 }
 
 function sumaLunaCurenta(istoric) {
