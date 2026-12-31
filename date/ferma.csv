@@ -1,19 +1,10 @@
-categorie,specie,nume,valoare,unitate,ultimul_vaccin
-pasare,găini,lot găini ouătoare,25,buc,2026-11-01(Birovac H-120)
-productie,găini,ouă colectate,18,ouă,-
-animal,porci,Ghiță,125,kg,2026-04-05(ERYROMVAC)
-animal,porci,Rică,98,kg,2026-04-05(ERYROMVAC)
-animal,porci,Șorici,100,kg,2026-04-05(ERYROMVAC)
-animal,porci,Marcel,120,kg,2026-04-05(ERYROMVAC)
-animal,vaci,Duța,520,kg,2026-12-20
-animal,vaci,Steluța,550,kg,2026-12-20
-productie,vaci,lapte muls,16,litri,-
-procesare,vaci,brânza caș,3,kg,-
-animal,viței,Bambi,145,kg,2026-12-20
-animal,iepuri,Uriașul de Transilvania,3,buc,2026-03-01
-animal,căprițe,Alba,48,kg,2026-12-22
-animal,căprițe,Fata,50,kg,2026-12-22
-productie,căprițe,lapte capră,4,litri,-
-venit,găini,vanzare ouă,60,lei,-
-venit,vaci,vanzare brânză,120,lei,-
-cheltuiala,toate,furaje și vitamine,85,lei,-
+tip,element,valoare,unitate
+efectiv,gaini,50,pasari
+efectiv,vaci,10,animale
+efectiv,porci,10,animale
+productie_zi,lapte,81,litri
+productie_zi,oua,23,bucati
+spor_zilnic,porci,0.2,kg
+pret,ou,2,lei
+pret,lapte,1.5,lei
+
