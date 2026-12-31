@@ -1,4 +1,4 @@
-const CHEIE_STOCARE = "ferma_date_v1";
+const CHEIE_STOCARE = "ferma_date_v2";
 
 const dateImplicite = {
   configurat: false,
@@ -9,11 +9,23 @@ const dateImplicite = {
   sporPorcZi: 0.2,
   pretOu: 2.0,
   pretLapte: 1.5,
-  ouaZi: 23,
-  lapteZi: 140
+  istoricOua: {},
+  istoricLapte: {}
 };
 
 let stare = { ...dateImplicite };
+
+function cheieZiAzi() {
+  const acum = new Date();
+  const an = acum.getFullYear();
+  const luna = String(acum.getMonth() + 1).padStart(2, "0");
+  const zi = String(acum.getDate()).padStart(2, "0");
+  return `${an}-${luna}-${zi}`;
+}
+
+function prefixLunaCurenta() {
+  return cheieZiAzi().slice(0, 7);
+}
 
 function zileInLunaCurenta() {
   const acum = new Date();
@@ -26,6 +38,17 @@ function numeLunaCurenta() {
   return `${luna.charAt(0).toUpperCase()}${luna.slice(1)} (${zileInLunaCurenta()} zile)`;
 }
 
+function sumaLunaCurenta(istoric) {
+  const prefix = prefixLunaCurenta();
+  let total = 0;
+  for (const [data, val] of Object.entries(istoric)) {
+    if (data.startsWith(prefix)) {
+      total += Number(val) || 0;
+    }
+  }
+  return total;
+}
+
 async function incarcaDate() {
   const salvat = localStorage.getItem(CHEIE_STOCARE);
   if (salvat) {
@@ -36,6 +59,7 @@ async function incarcaDate() {
     const resp = await fetch("date.json");
     if (resp.ok) {
       const json = await resp.json();
+      const azi = cheieZiAzi();
       stare = {
         ...dateImplicite,
         gaini: json.efective?.gaini ?? dateImplicite.gaini,
@@ -45,8 +69,8 @@ async function incarcaDate() {
         sporPorcZi: json.parametri?.spor_porc_zi ?? dateImplicite.sporPorcZi,
         pretOu: json.parametri?.pret_ou ?? dateImplicite.pretOu,
         pretLapte: json.parametri?.pret_lapte ?? dateImplicite.pretLapte,
-        ouaZi: json.productie_zi?.oua ?? dateImplicite.ouaZi,
-        lapteZi: json.productie_zi?.lapte ?? dateImplicite.lapteZi
+        istoricOua: { [azi]: json.productie_zi?.oua ?? 0 },
+        istoricLapte: { [azi]: json.productie_zi?.lapte ?? 0 }
       };
     }
   } catch (_) {}
@@ -58,14 +82,19 @@ function salveazaStare() {
 
 function actualizeazaEcran() {
   const zile = zileInLunaCurenta();
+  const azi = cheieZiAzi();
+
   document.getElementById("info-luna").textContent = numeLunaCurenta();
   document.getElementById("nr-porci-label").textContent = stare.porci;
 
-  document.getElementById("input-oua-zi").value = stare.ouaZi;
-  document.getElementById("input-lapte-zi").value = stare.lapteZi;
+  const ouaAzi = stare.istoricOua[azi] ?? 0;
+  const lapteAzi = stare.istoricLapte[azi] ?? 0;
 
-  const ouaLuna = stare.ouaZi * zile;
-  const lapteLuna = stare.lapteZi * zile;
+  document.getElementById("input-oua-zi").value = ouaAzi;
+  document.getElementById("input-lapte-zi").value = lapteAzi;
+
+  const ouaLuna = sumaLunaCurenta(stare.istoricOua);
+  const lapteLuna = sumaLunaCurenta(stare.istoricLapte);
   const greutatePorci = stare.greutateInitialaPorci + stare.sporPorcZi * stare.porci * zile;
 
   const incasariOua = ouaLuna * stare.pretOu;
@@ -77,7 +106,7 @@ function actualizeazaEcran() {
 
   document.getElementById("val-incasari-oua").textContent = `${incasariOua.toFixed(2)} lei`;
   document.getElementById("val-incasari-lapte").textContent = `${incasariLapte.toFixed(2)} lei`;
-} 
+}
 
 function deschideSetup(show = true) {
   document.getElementById("setup-gaini").value = stare.gaini;
@@ -117,13 +146,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("tab-incasari").addEventListener("click", () => comutaTab("incasari"));
 
   document.getElementById("input-oua-zi").addEventListener("input", (e) => {
-    stare.ouaZi = Math.max(0, Number(e.target.value) || 0);
+    stare.istoricOua[cheieZiAzi()] = Math.max(0, Number(e.target.value) || 0);
     salveazaStare();
     actualizeazaEcran();
   });
 
   document.getElementById("input-lapte-zi").addEventListener("input", (e) => {
-    stare.lapteZi = Math.max(0, Number(e.target.value) || 0);
+    stare.istoricLapte[cheieZiAzi()] = Math.max(0, Number(e.target.value) || 0);
     salveazaStare();
     actualizeazaEcran();
   });
