@@ -1,7 +1,7 @@
 # gestionare-ferma
 Aplicatie pentru evidentierea animalelor si cheltuielilor din ferma familiei
 ## Link aplicație (GitHub Pages)
-
+https://bianca-stack15.github.io/gestionare-ferma/
 
 ## Ce face aplicația
 - Configurare fermă (Get Started / Setări):** permite setarea numelui utilizatorului, a efectivelor (găini, vaci, porci), a greutății inițiale a porcilor, a sporului zilnic și a prețurilor unitare.
