@@ -1,0 +1,22 @@
+name: Teste Automate C
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descarca codul
+        uses: actions/checkout@v4
+
+      - name: Compileaza programul C si testele
+        run: |
+          gcc -Wall -Wextra src/procesare.c -o procesare
+          gcc -Wall -Wextra tests/test_procesare.c -o test_procesare
+
+      - name: Ruleaza testele automate
+        run: ./test_procesare
