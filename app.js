@@ -2,6 +2,7 @@ const CHEIE_STOCARE = "ferma_date_v2";
 
 const dateImplicite = {
   configurat: false,
+  numeUtilizator: "",
   gaini: 50,
   vaci: 10,
   porci: 10,
@@ -31,7 +32,17 @@ function zileInLunaCurenta() {
   const acum = new Date();
   return new Date(acum.getFullYear(), acum.getMonth() + 1, 0).getDate();
 }
-
+function mesajSalut() {
+  const ora = new Date().getHours();
+  let formula = "Bună ziua";
+  if (ora >= 5 && ora < 12) {
+    formula = "Bună dimineața";
+  } else if (ora >= 18 || ora < 5) {
+    formula = "Bună seara";
+  }
+  const nume = (stare.numeUtilizator || "").trim();
+  return nume ? `${formula}, ${nume}!` : `${formula}!`;
+}
 function numeLunaCurenta() {
   const acum = new Date();
   const zi = acum.getDate();
@@ -86,7 +97,7 @@ function salveazaStare() {
 function actualizeazaEcran() {
   const zile = zileInLunaCurenta();
   const azi = cheieZiAzi();
-
+  document.getElementById("salut-utilizator").textContent = mesajSalut();
   document.getElementById("info-luna").textContent = numeLunaCurenta();
   document.getElementById("nr-porci-label").textContent = stare.porci;
 
@@ -112,6 +123,7 @@ function actualizeazaEcran() {
 }
 
 function deschideSetup(show = true) {
+  document.getElementById("setup-nume").value = stare.numeUtilizator || "";
   document.getElementById("setup-gaini").value = stare.gaini;
   document.getElementById("setup-vaci").value = stare.vaci;
   document.getElementById("setup-porci").value = stare.porci;
@@ -161,6 +173,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   document.getElementById("btn-salveaza-setup").addEventListener("click", () => {
+    stare.numeUtilizator = document.getElementById("setup-nume").value.trim();
     stare.gaini = Math.max(0, Number(document.getElementById("setup-gaini").value) || 0);
     stare.vaci = Math.max(0, Number(document.getElementById("setup-vaci").value) || 0);
     stare.porci = Math.max(0, Number(document.getElementById("setup-porci").value) || 0);
