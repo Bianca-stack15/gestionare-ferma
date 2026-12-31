@@ -7,7 +7,7 @@ const dateImplicite = {
   porci: 10,
   greutateInitialaPorci: 310,
   sporPorcZi: 0.2,
-  pretOu: 2.0,
+  pretOu: 2,
   pretLapte: 1.5,
   istoricOua: {},
   istoricLapte: {}
