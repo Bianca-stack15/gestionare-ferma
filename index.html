@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ferma Familiei</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1 id="titlu-pagina">Fermă</h1>
+      <p id="info-luna" class="subtitlu"></p>
+    </div>
+    <button id="btn-setari" class="btn-secundar" type="button">Setări</button>
+  </header>
+
+  <main class="container">
+    <!-- Ecran Get Started / Setări -->
+    <section id="ecran-setup" class="card-setup ascuns">
+      <h2>Configurare fermă</h2>
+      <p class="text-mic">Modifică efectivele, greutatea inițială a porcilor și prețurile.</p>
+
+      <label class="camp">
+        <span>Număr găini</span>
+        <input id="setup-gaini" type="number" min="0" inputmode="numeric" />
+      </label>
+      <label class="camp">
+        <span>Număr vaci</span>
+        <input id="setup-vaci" type="number" min="0" inputmode="numeric" />
+      </label>
+      <label class="camp">
+        <span>Număr porci</span>
+        <input id="setup-porci" type="number" min="0" inputmode="numeric" />
+      </label>
+      <label class="camp">
+        <span>Greutate inițială totală porci (kg)</span>
+        <input id="setup-greutate-init" type="number" min="0" step="0.1" inputmode="decimal" />
+      </label>
+      <label class="camp">
+        <span>Spor zilnic / porc (kg)</span>
+        <input id="setup-spor" type="number" min="0" step="0.05" inputmode="decimal" />
+      </label>
+      <label class="camp">
+        <span>Preț 1 ou (lei)</span>
+        <input id="setup-pret-ou" type="number" min="0" step="0.1" inputmode="decimal" />
+      </label>
+      <label class="camp">
+        <span>Preț 1 litru lapte (lei)</span>
+        <input id="setup-pret-lapte" type="number" min="0" step="0.1" inputmode="decimal" />
+      </label>
+
+      <button id="btn-salveaza-setup" class="btn-primar" type="button">Salvează și continuă</button>
+    </section>
+
+    <!-- Pagina 1: Cele 5 casete -->
+    <section id="pagina-ferma">
+      <div class="grid-2">
+        <div class="card">
+          <span class="eticheta">Total ouă / zi</span>
+          <input id="input-oua-zi" class="input-mare" type="number" min="0" inputmode="numeric" />
+        </div>
+        <div class="card">
+          <span class="eticheta">Total lapte / zi (L)</span>
+          <input id="input-lapte-zi" class="input-mare" type="number" min="0" step="0.1" inputmode="decimal" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="eticheta">Total ouă / lună</span>
+          <strong id="val-oua-luna" class="valoare-mare">0</strong>
+        </div>
+        <div class="card">
+          <span class="eticheta">Total lapte / lună (L)</span>
+          <strong id="val-lapte-luna" class="valoare-mare">0</strong>
+        </div>
+      </div>
+
+      <div class="card card-lat">
+        <span class="eticheta">Porci (<span id="nr-porci-label">10</span> capete) – greutate estimată la final de lună</span>
+        <strong id="val-porci-kg" class="valoare-mare">0 kg</strong>
+      </div>
+    </section>
+
+    <!-- Pagina 2: Încasări -->
+    <section id="pagina-incasari" class="ascuns">
+      <div class="grid-2">
+        <div class="card">
+          <span class="eticheta">Încasări pe ouă la sfârșit de lună</span>
+          <strong id="val-incasari-oua" class="valoare-mare">0 lei</strong>
+        </div>
+        <div class="card">
+          <span class="eticheta">Încasări pe lapte la sfârșit de lună</span>
+          <strong id="val-incasari-lapte" class="valoare-mare">0 lei</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav-jos">
+    <button id="tab-ferma" class="tab activ" type="button">Fermă</button>
+    <button id="tab-incasari" class="tab" type="button">Încasări</button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
