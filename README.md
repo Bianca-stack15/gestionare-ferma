@@ -1,5 +1,5 @@
 # gestionare-ferma
-Aplicatie pentru evidentierea animalelor si cheltuielilor din ferma familiei
+Aplicatie pentru evidentierea animalelor si cheltuielilor din ferma tatalui meu
 ## Link aplicație (GitHub Pages)
 https://bianca-stack15.github.io/gestionare-ferma/
 
